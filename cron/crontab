@@ -1,0 +1,20 @@
+# Magento 2 Cron Jobs Configuration
+# Scheduled tasks for Magento
+
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+
+# Run Magento cron every minute
+* * * * * cd /var/www/magento && /usr/local/bin/php bin/magento cron:run >> /var/log/magento-cron.log 2>&1
+
+# Optional: Run setup:cron:run every minute (for Magento 2.3.5+)
+* * * * * cd /var/www/magento && /usr/local/bin/php bin/magento setup:cron:run >> /var/log/magento-setup-cron.log 2>&1
+
+# Optional: Clean up old logs (daily at 3 AM)
+0 3 * * * find /var/www/magento/var/log -type f -mtime +7 -delete 2>/dev/null
+
+# Optional: Clean up old reports (daily at 3 AM)
+0 3 * * * find /var/www/magento/var/report -type f -mtime +7 -delete 2>/dev/null
+
+# Optional: Reindex all products (daily at 2 AM)
+# 0 2 * * * cd /var/www/magento && /usr/local/bin/php bin/magento indexer:reindex >> /var/log/magento-indexer.log 2>&1

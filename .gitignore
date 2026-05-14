@@ -1,0 +1,101 @@
+# Git Ignore file for Magento 2 Docker Stack
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+.htpasswd
+
+# Data directories (mounted volumes)
+/data/
+/magento/
+/certs/
+/nginx/certs/
+
+# Certificates & private keys
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+private/
+
+# Docker-related
+docker-compose.override.yml
+.docker/
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.settings
+*.sublime-project
+*.sublime-workspace
+
+# OS-specific
+Thumbs.db
+.DS_Store
+ehthumbs.db
+
+# Logs
+*.log
+logs/
+.docker/logs/
+
+# Cache & temporary files
+.cache/
+tmp/
+temp/
+*.tmp
+.tmp
+
+# Dependencies
+vendor/
+node_modules/
+composer.lock
+
+# Build artifacts
+dist/
+build/
+
+# Database dumps (include for backup)
+# db_backups/
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Temporary backup files
+*.backup
+*.bak
+*.restore
+
+# Private SSH keys
+*.pem
+*.priv
+~/.ssh/
+
+# Deployment logs from failed attempts
+deploy_*.log
+error_*.log
+
+# Local documentation
+LOCAL_NOTES.md
+TESTING.md
+
+# Archives
+*.tar
+*.tar.gz
+*.tar.bz2
+*.zip
+*.rar
+
+# Statistics & analysis
+*.stats
+*.profile
+stats/
