@@ -1,0 +1,12 @@
+flowchart LR
+    reviewer[Reviewer Browser] -->|80 redirect / 443 TLS| nginx[nginx container\nTLS, HTTP/2, reverse proxy]
+    nginx -->|cacheable HTTPS requests| varnish[Varnish 7.x]
+    varnish -->|backend HTTP :8080| nginx
+    nginx -->|FastCGI :9000| php[PHP-FPM Magento\nuser test-ssh:clp]
+    php --> mysql[(MySQL 8.0 volume)]
+    php --> redis[(Redis 8 logical DBs\n0 cache, 1 page cache, 2 sessions)]
+    php --> es[(Elasticsearch 7.17 volume)]
+    cron[Cron sidecar] --> php
+    nginx -->|/pma/ basic auth| pma[phpMyAdmin]
+    pma --> mysql
+

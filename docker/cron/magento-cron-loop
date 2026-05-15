@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd /var/www/magento
+
+while true; do
+  if [ -x bin/magento ]; then
+    php bin/magento cron:run --group=default || true
+    php bin/magento cron:run --group=index || true
+    php bin/magento cron:run --group=consumers || true
+  fi
+  sleep 60
+done
+

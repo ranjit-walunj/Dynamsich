@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd /var/www/magento
+chown -R test-ssh:clp .
+find . -type f -not -path "./var/*" -not -path "./pub/media/*" -not -path "./pub/static/*" -not -path "./generated/*" -exec chmod 640 {} +
+find . -type d -not -path "./var/*" -not -path "./pub/media/*" -not -path "./pub/static/*" -not -path "./generated/*" -exec chmod 750 {} +
+chmod -R u+rwX,g+rwX var pub/static pub/media generated app/etc || true
+chmod u+x bin/magento || true
+

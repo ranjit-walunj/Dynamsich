@@ -1,0 +1,25 @@
+name: build-and-scan
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  compose-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare env
+        run: cp .env.example .env
+      - name: Compose config
+        run: docker compose config
+      - name: Build custom images
+        run: docker compose build php-fpm nginx varnish
+      - name: Scan custom PHP image
+        uses: aquasecurity/trivy-action@0.24.0
+        with:
+          image-ref: magento2-php-fpm:8.3
+          format: table
+          exit-code: "0"
+          vuln-type: os,library
+
